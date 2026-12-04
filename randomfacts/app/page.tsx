@@ -4,7 +4,7 @@ const DETAILS = [
   { label: "Price", value: "0.001 USDC" },
   { label: "Network", value: "Base mainnet (eip155:8453)" },
   { label: "Scheme", value: "exact" },
-  { label: "Facilitator", value: "Coinbase CDP" },
+  { label: "Facilitator", value: "PayAI (facilitator.payai.network)" },
   { label: "Pay to", value: "PAY_TO_ADDRESS (env)" },
   { label: "Builder code", value: "BUILDER_CODE (env)" },
   { label: "Discovery", value: "Listed in the x402 Bazaar" },
@@ -48,7 +48,7 @@ export default function Page() {
             payment requirements challenge.
           </li>
           <li>An x402 client (or Bazaar-aware agent) signs and submits the 0.001 USDC payment on Base mainnet.</li>
-          <li>The Coinbase CDP facilitator verifies and settles the payment, attributing the builder code.</li>
+          <li>The PayAI facilitator verifies and settles the payment, attributing the builder code.</li>
           <li>The endpoint responds with a random fact.</li>
         </ol>
       </section>
