@@ -25,7 +25,7 @@ const FACTS = [
 
 /**
  * The actual fulfillment. This only runs after the x402 payment has been
- * verified and settled on Base mainnet, so the resource is safely paid-for.
+ * verified and settled by PayAI on Base mainnet, so the resource is safely paid-for.
  */
 async function handler(_request: NextRequest) {
   const fact = FACTS[Math.floor(Math.random() * FACTS.length)]
@@ -54,7 +54,7 @@ export const GET = withX402(
       // UNKEYED { info: { a }, schema } object, so it MUST live under the BUILDER_CODE
       // ("builder-code") key. The resource server then emits it in the 402
       // PaymentRequired response; the paying client echoes the `a` app code into its
-      // payment payload, and the CDP facilitator encodes it into the settlement calldata.
+      // payment payload, and the facilitator encodes it into the settlement calldata.
       [BUILDER_CODE]: declareBuilderCodeExtension(MY_BUILDER_CODE),
       // Bazaar discovery metadata: tells agents and facilitators how to call this
       // endpoint. `declareDiscoveryExtension` already returns a pre-keyed { bazaar }
